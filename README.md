@@ -125,6 +125,8 @@ curl -X POST -H 'Content-Type: application/json' \
 ```
 
 The canvas switches to the sample dashboard, and the **Events** tab logs "Surface pushed by an external agent".
+Click **Archive old reports** on the canvas.
+The **Events** tab logs the event that button would send to an agent, under "Action sent to the agent".
 
 The server rejects a surface the catalog does not allow, and says why.
 This request asks for a `Badge` with a tone that does not exist.
@@ -241,9 +243,10 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
 | Props offered | 41 of 41 | 94 of 373 |
 | From docgen as they are | 29 | 63 |
 | Resolved with TypeScript | 3 | 10 |
-| Text or children, decided by the stories | 8 | 18 |
+| Text or children, decided by the stories | 8 | 7 |
+| Text by default, because no story passes the prop | 0 | 11 |
 | Actions | 1 | 3 |
-| Catalog size, minified | 9,024 bytes | 31,705 bytes |
+| Catalog size, minified | 9,024 bytes | 31,709 bytes |
 
 - **Docgen covers most props, but not all.**
   Scalars and enums map straight from Storybook's docgen.
@@ -254,14 +257,23 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
   The prototype looks at what the stories pass.
   Text makes the prop a text prop, and components make it a list of children.
   Stories also supply the example values a new component starts with.
+  When no story passes the prop, the prototype offers it as text.
+  That happens to 11 Material UI props such as `startIcon`, `icon` and `avatar`, which expect an element and not text.
 - **A real library needs curation.**
   For Material UI the generator drops 279 of 373 props.
-  Those are styling escape hatches such as `sx`, `className` and `style`, the spacing shorthands such as `mt` and `px`, and optional props that are undocumented and unused by every story.
-  That rule is a default of this prototype and not an agreed design.
+  232 are optional, undocumented and unused by every story, which covers `className`, `style` and the spacing shorthands such as `mt` and `px`.
+  The other 47 have a type with no JSON Schema form, such as `sx`, `classes`, `slots` and `slotProps`.
+  Both rules are defaults of this prototype and not an agreed design.
+  The descriptions need the same care.
+  Seven of the ten Material UI components describe themselves with a list of links to their docs, and that list is what the agent reads.
+- **Enum order is not reliable.**
+  Docgen lists the values of a union in TypeScript's internal order and not in source order.
+  `Badge` declares `neutral` first, and the catalog lists `info` first.
+  For Material UI the order also differs between the first request after a start and the later ones, so that catalog is not stable byte for byte.
 - **The official tooling accepts the result.**
   The A2UI loader and strict validator accept the generated catalogs, and the A2UI React renderer draws the surfaces with the real components.
 - **A model needs nothing but the catalog.**
-  In the runs recorded for this page, every surface was accepted on the first attempt, in 6.6 to 8.9 seconds.
+  In the eight runs recorded for this page, every surface was accepted on the first attempt, in 6.5 to 8.9 seconds.
 
 ## What it does not do
 
@@ -272,16 +284,17 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
 - It does not stream.
   The agent returns one complete `createSurface` message.
 - It sends nothing back to the agent.
-  A click on the canvas produces an A2UI action, and the **Events** tab only logs it.
+  A click on a button that has an action produces an A2UI event, and the **Events** tab only logs it.
 - It needs the dev server.
   A static Storybook build has no server side, so neither the catalog routes nor the agent exist there.
+  The composer story of a static build shows an error in place of the canvas.
 - It supports React with Vite only.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
-| Port 6016 is taken | Run `npm run storybook -- -p 7007`. The catalog id contains the port, so the sample surface then needs it too: `sed 's/localhost:6016/localhost:7007/' scripts/sample-surface.json \| curl -X POST -H 'Content-Type: application/json' --data @- http://localhost:7007/a2ui/surface`. |
+| `Error: listen EADDRINUSE: address already in use 127.0.0.1:6016` | Port 6016 is taken. Run `npm run storybook -- -p 7007`. The catalog id contains the port, so the sample surface then needs it too: `sed 's/localhost:6016/localhost:7007/' scripts/sample-surface.json \| curl -X POST -H 'Content-Type: application/json' --data @- http://localhost:7007/a2ui/surface`. |
 | `Catalog not found: http://localhost:6016/a2ui/catalog.json` | The surface names a catalog on another port. See the row above. |
 | ``Could not start the `claude` CLI: spawn claude ENOENT`` under the prompt box | The Claude Code CLI is not on the `PATH`. Install it and sign in, or skip step 2. |
 | `npm install` prints an `ERESOLVE overriding peer dependency` warning for `@a2ui/markdown-it` (npm 10), or `allow-scripts` warnings for `esbuild` and `fsevents` (npm 11) | Ignore them. The install succeeds and Storybook starts. |
@@ -316,6 +329,7 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
 
 `catalogs/acme` and `catalogs/mui` hold the catalogs as files, the form an A2UI agent SDK loads.
 `catalog.json` is the whole design system in one catalog, and equals what `GET /a2ui/catalog.json` serves.
+For Material UI the two can differ in the order of the values inside an enum, as described under [What we learned](#what-we-learned).
 Each `<Component>.catalog.json` is a complete catalog with that one component.
 A surface combines them by putting the `catalogId` of its catalog on every component.
 The ids of the per-component catalogs are names only, and no route serves them.

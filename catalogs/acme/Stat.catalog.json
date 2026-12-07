@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Stat.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Stat.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Stat",
+  "description": "The Stat component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Stat": {
+      "type": "object",
+      "description": "A single key figure with its label and an optional change indicator.",
+      "properties": {
+        "component": {
+          "const": "Stat"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "What the number measures, for example \"Monthly revenue\"."
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The formatted value, for example \"$48.2k\" or \"1,204\"."
+        },
+        "delta": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The formatted change against the previous period, for example \"+12.4%\"."
+        },
+        "trend": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "up",
+            "down"
+          ],
+          "description": "Direction of the change. It sets the color of the delta.",
+          "default": "flat"
+        }
+      },
+      "required": [
+        "component",
+        "label",
+        "value"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Stat"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

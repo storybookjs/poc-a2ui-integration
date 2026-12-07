@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Avatar.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Avatar.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Avatar",
+  "description": "The Avatar component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Avatar": {
+      "type": "object",
+      "description": "A round picture or initials that represent a person.",
+      "properties": {
+        "component": {
+          "const": "Avatar"
+        },
+        "name": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Full name of the person. The initials are shown when there is no image."
+        },
+        "src": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "URL of the profile image."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Avatar size.",
+          "default": "md"
+        }
+      },
+      "required": [
+        "component",
+        "name"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Avatar"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Typography.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Typography.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Typography",
+  "description": "The Typography component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Typography": {
+      "type": "object",
+      "description": "Demos:\n\n- [Breadcrumbs](https://v7.mui.com/material-ui/react-breadcrumbs/)\n- [Menubar](https://v7.mui.com/material-ui/react-menubar/)\n- [Typography](https://v7.mui.com/material-ui/react-typography/)\n\nAPI:\n\n- [Typography API](https://v7.mui.com/material-ui/api/typography/)",
+      "properties": {
+        "component": {
+          "const": "Typography"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "center",
+            "right",
+            "left",
+            "inherit",
+            "justify"
+          ],
+          "description": "Set the text-align on the component.",
+          "default": "inherit"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The content of the component."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "error",
+            "primary",
+            "secondary",
+            "textDisabled",
+            "textPrimary",
+            "textSecondary"
+          ],
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors)."
+        },
+        "gutterBottom": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the text will have a bottom margin.",
+          "default": false
+        },
+        "noWrap": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the text will not wrap, but instead will truncate with a text overflow ellipsis.\n\nNote that text overflow can only happen with block or inline-block level elements\n(the element needs to have a width in order to overflow).",
+          "default": false
+        },
+        "paragraph": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the element will be a paragraph element.",
+          "default": false
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "button",
+            "caption",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "inherit",
+            "subtitle1",
+            "subtitle2",
+            "body1",
+            "body2",
+            "overline"
+          ],
+          "description": "Applies the theme typography styles.",
+          "default": "body1"
+        },
+        "variantMapping": {
+          "type": "object",
+          "properties": {
+            "button": {
+              "type": "string"
+            },
+            "caption": {
+              "type": "string"
+            },
+            "h1": {
+              "type": "string"
+            },
+            "h2": {
+              "type": "string"
+            },
+            "h3": {
+              "type": "string"
+            },
+            "h4": {
+              "type": "string"
+            },
+            "h5": {
+              "type": "string"
+            },
+            "h6": {
+              "type": "string"
+            },
+            "inherit": {
+              "type": "string"
+            },
+            "overline": {
+              "type": "string"
+            },
+            "subtitle1": {
+              "type": "string"
+            },
+            "subtitle2": {
+              "type": "string"
+            },
+            "body1": {
+              "type": "string"
+            },
+            "body2": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "The component maps the variant prop to a range of different HTML element types.\nFor instance, subtitle1 to `<h6>`.\nIf you wish to change that mapping, you can provide your own.\nAlternatively, you can use the `component` prop."
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Typography"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

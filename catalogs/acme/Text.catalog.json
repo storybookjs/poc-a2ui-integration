@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Text.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Text.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Text",
+  "description": "The Text component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Text": {
+      "type": "object",
+      "description": "A paragraph of body text.",
+      "properties": {
+        "component": {
+          "const": "Text"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The text to show."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "muted"
+          ],
+          "description": "Use `muted` for secondary information.",
+          "default": "default"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Text size.",
+          "default": "md"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Text"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

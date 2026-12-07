@@ -1,0 +1,1906 @@
+{
+  "acme-alert": {
+    "id": "acme-alert",
+    "name": "Alert",
+    "path": "./src/components/Alert.stories.tsx",
+    "description": "An inline message that calls attention to a state or an outcome.",
+    "jsDocTags": {},
+    "argTypes": {
+      "title": {
+        "name": "title",
+        "description": "Short summary of the message.",
+        "type": {
+          "required": true,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "children": {
+        "name": "children",
+        "description": "The message body.",
+        "type": {
+          "required": false,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "tone": {
+        "name": "tone",
+        "description": "Severity of the message.",
+        "type": {
+          "required": false,
+          "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "name": "enum",
+          "value": [
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"info\" | \"success\" | \"warning\" | \"danger\""
+          },
+          "defaultValue": {
+            "summary": "'info'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Alert",
+      "exportName": "Alert",
+      "filePath": "src/components/Alert.tsx",
+      "description": "An inline message that calls attention to a state or an outcome.",
+      "jsDocTags": {},
+      "props": {
+        "title": {
+          "name": "title",
+          "required": true,
+          "type": {
+            "name": "string"
+          },
+          "description": "Short summary of the message.",
+          "defaultValue": null,
+          "parent": {
+            "name": "AlertProps",
+            "fileName": "src/components/Alert.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert.tsx"
+            }
+          ]
+        },
+        "children": {
+          "name": "children",
+          "required": false,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The message body.",
+          "defaultValue": null,
+          "parent": {
+            "name": "AlertProps",
+            "fileName": "src/components/Alert.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert.tsx"
+            }
+          ]
+        },
+        "tone": {
+          "name": "tone",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "value": [
+              {
+                "value": "\"info\""
+              },
+              {
+                "value": "\"success\""
+              },
+              {
+                "value": "\"warning\""
+              },
+              {
+                "value": "\"danger\""
+              }
+            ]
+          },
+          "description": "Severity of the message.",
+          "defaultValue": {
+            "value": "'info'"
+          },
+          "parent": {
+            "name": "AlertProps",
+            "fileName": "src/components/Alert.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-avatar": {
+    "id": "acme-avatar",
+    "name": "Avatar",
+    "path": "./src/components/Avatar.stories.tsx",
+    "description": "A round picture or initials that represent a person.",
+    "jsDocTags": {},
+    "argTypes": {
+      "name": {
+        "name": "name",
+        "description": "Full name of the person. The initials are shown when there is no image.",
+        "type": {
+          "required": true,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "src": {
+        "name": "src",
+        "description": "URL of the profile image.",
+        "type": {
+          "required": false,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "size": {
+        "name": "size",
+        "description": "Avatar size.",
+        "type": {
+          "required": false,
+          "raw": "\"sm\" | \"md\"",
+          "name": "enum",
+          "value": [
+            "sm",
+            "md"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"sm\" | \"md\""
+          },
+          "defaultValue": {
+            "summary": "'md'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Avatar",
+      "exportName": "Avatar",
+      "filePath": "src/components/Avatar.tsx",
+      "description": "A round picture or initials that represent a person.",
+      "jsDocTags": {},
+      "props": {
+        "name": {
+          "name": "name",
+          "required": true,
+          "type": {
+            "name": "string"
+          },
+          "description": "Full name of the person. The initials are shown when there is no image.",
+          "defaultValue": null,
+          "parent": {
+            "name": "AvatarProps",
+            "fileName": "src/components/Avatar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar.tsx"
+            }
+          ]
+        },
+        "src": {
+          "name": "src",
+          "required": false,
+          "type": {
+            "name": "string"
+          },
+          "description": "URL of the profile image.",
+          "defaultValue": null,
+          "parent": {
+            "name": "AvatarProps",
+            "fileName": "src/components/Avatar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar.tsx"
+            }
+          ]
+        },
+        "size": {
+          "name": "size",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"sm\" | \"md\"",
+            "value": [
+              {
+                "value": "\"sm\""
+              },
+              {
+                "value": "\"md\""
+              }
+            ]
+          },
+          "description": "Avatar size.",
+          "defaultValue": {
+            "value": "'md'"
+          },
+          "parent": {
+            "name": "AvatarProps",
+            "fileName": "src/components/Avatar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "AvatarProps",
+              "fileName": "src/components/Avatar.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-badge": {
+    "id": "acme-badge",
+    "name": "Badge",
+    "path": "./src/components/Badge.stories.tsx",
+    "description": "A small status label.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The badge label. Keep it to one or two words.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "tone": {
+        "name": "tone",
+        "description": "Semantic color of the badge.",
+        "type": {
+          "required": false,
+          "raw": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\"",
+          "name": "enum",
+          "value": [
+            "info",
+            "success",
+            "warning",
+            "danger",
+            "neutral"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\""
+          },
+          "defaultValue": {
+            "summary": "'neutral'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Badge",
+      "exportName": "Badge",
+      "filePath": "src/components/Badge.tsx",
+      "description": "A small status label.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The badge label. Keep it to one or two words.",
+          "defaultValue": null,
+          "parent": {
+            "name": "BadgeProps",
+            "fileName": "src/components/Badge.tsx"
+          },
+          "declarations": [
+            {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            }
+          ]
+        },
+        "tone": {
+          "name": "tone",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\"",
+            "value": [
+              {
+                "value": "\"info\""
+              },
+              {
+                "value": "\"success\""
+              },
+              {
+                "value": "\"warning\""
+              },
+              {
+                "value": "\"danger\""
+              },
+              {
+                "value": "\"neutral\""
+              }
+            ]
+          },
+          "description": "Semantic color of the badge.",
+          "defaultValue": {
+            "value": "'neutral'"
+          },
+          "parent": {
+            "name": "BadgeProps",
+            "fileName": "src/components/Badge.tsx"
+          },
+          "declarations": [
+            {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-barchart": {
+    "id": "acme-barchart",
+    "name": "BarChart",
+    "path": "./src/components/BarChart.stories.tsx",
+    "description": "A vertical bar chart for comparing a handful of categories.",
+    "jsDocTags": {},
+    "argTypes": {
+      "data": {
+        "name": "data",
+        "description": "One entry per bar, in display order.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "BarChartDatum[]"
+        },
+        "table": {
+          "type": {
+            "summary": "BarChartDatum[]"
+          }
+        }
+      },
+      "height": {
+        "name": "height",
+        "description": "Height of the plot area in pixels.",
+        "type": {
+          "required": false,
+          "name": "number"
+        },
+        "table": {
+          "type": {
+            "summary": "number"
+          },
+          "defaultValue": {
+            "summary": "160"
+          }
+        }
+      },
+      "showValues": {
+        "name": "showValues",
+        "description": "Shows each value above its bar.",
+        "type": {
+          "required": false,
+          "name": "boolean"
+        },
+        "table": {
+          "type": {
+            "summary": "boolean"
+          },
+          "defaultValue": {
+            "summary": "true"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "BarChart",
+      "exportName": "BarChart",
+      "filePath": "src/components/BarChart.tsx",
+      "description": "A vertical bar chart for comparing a handful of categories.",
+      "jsDocTags": {},
+      "props": {
+        "data": {
+          "name": "data",
+          "required": true,
+          "type": {
+            "name": "BarChartDatum[]"
+          },
+          "description": "One entry per bar, in display order.",
+          "defaultValue": null,
+          "parent": {
+            "name": "BarChartProps",
+            "fileName": "src/components/BarChart.tsx"
+          },
+          "declarations": [
+            {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart.tsx"
+            }
+          ]
+        },
+        "height": {
+          "name": "height",
+          "required": false,
+          "type": {
+            "name": "number"
+          },
+          "description": "Height of the plot area in pixels.",
+          "defaultValue": {
+            "value": "160"
+          },
+          "parent": {
+            "name": "BarChartProps",
+            "fileName": "src/components/BarChart.tsx"
+          },
+          "declarations": [
+            {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart.tsx"
+            }
+          ]
+        },
+        "showValues": {
+          "name": "showValues",
+          "required": false,
+          "type": {
+            "name": "boolean"
+          },
+          "description": "Shows each value above its bar.",
+          "defaultValue": {
+            "value": "true"
+          },
+          "parent": {
+            "name": "BarChartProps",
+            "fileName": "src/components/BarChart.tsx"
+          },
+          "declarations": [
+            {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-button": {
+    "id": "acme-button",
+    "name": "Button",
+    "path": "./src/components/Button.stories.tsx",
+    "description": "Triggers an action.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The button label.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "variant": {
+        "name": "variant",
+        "description": "Visual weight. Use `primary` for the single main action of a view.",
+        "type": {
+          "required": false,
+          "raw": "\"primary\" | \"secondary\" | \"ghost\"",
+          "name": "enum",
+          "value": [
+            "primary",
+            "secondary",
+            "ghost"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"primary\" | \"secondary\" | \"ghost\""
+          },
+          "defaultValue": {
+            "summary": "'secondary'"
+          }
+        }
+      },
+      "size": {
+        "name": "size",
+        "description": "Control size.",
+        "type": {
+          "required": false,
+          "raw": "\"sm\" | \"md\"",
+          "name": "enum",
+          "value": [
+            "sm",
+            "md"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"sm\" | \"md\""
+          },
+          "defaultValue": {
+            "summary": "'md'"
+          }
+        }
+      },
+      "disabled": {
+        "name": "disabled",
+        "description": "Prevents interaction and dims the button.",
+        "type": {
+          "required": false,
+          "name": "boolean"
+        },
+        "table": {
+          "type": {
+            "summary": "boolean"
+          },
+          "defaultValue": {
+            "summary": "false"
+          }
+        }
+      },
+      "onClick": {
+        "name": "onClick",
+        "description": "Called when the user activates the button.",
+        "type": {
+          "required": false,
+          "name": "function",
+          "value": "() => void"
+        },
+        "table": {
+          "type": {
+            "summary": "() => void"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Button",
+      "exportName": "Button",
+      "filePath": "src/components/Button.tsx",
+      "description": "Triggers an action.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The button label.",
+          "defaultValue": null,
+          "parent": {
+            "name": "ButtonProps",
+            "fileName": "src/components/Button.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button.tsx"
+            }
+          ]
+        },
+        "variant": {
+          "name": "variant",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"primary\" | \"secondary\" | \"ghost\"",
+            "value": [
+              {
+                "value": "\"primary\""
+              },
+              {
+                "value": "\"secondary\""
+              },
+              {
+                "value": "\"ghost\""
+              }
+            ]
+          },
+          "description": "Visual weight. Use `primary` for the single main action of a view.",
+          "defaultValue": {
+            "value": "'secondary'"
+          },
+          "parent": {
+            "name": "ButtonProps",
+            "fileName": "src/components/Button.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button.tsx"
+            }
+          ]
+        },
+        "size": {
+          "name": "size",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"sm\" | \"md\"",
+            "value": [
+              {
+                "value": "\"sm\""
+              },
+              {
+                "value": "\"md\""
+              }
+            ]
+          },
+          "description": "Control size.",
+          "defaultValue": {
+            "value": "'md'"
+          },
+          "parent": {
+            "name": "ButtonProps",
+            "fileName": "src/components/Button.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button.tsx"
+            }
+          ]
+        },
+        "disabled": {
+          "name": "disabled",
+          "required": false,
+          "type": {
+            "name": "boolean"
+          },
+          "description": "Prevents interaction and dims the button.",
+          "defaultValue": {
+            "value": "false"
+          },
+          "parent": {
+            "name": "ButtonProps",
+            "fileName": "src/components/Button.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button.tsx"
+            }
+          ]
+        },
+        "onClick": {
+          "name": "onClick",
+          "required": false,
+          "type": {
+            "name": "() => void"
+          },
+          "description": "Called when the user activates the button.",
+          "defaultValue": null,
+          "parent": {
+            "name": "ButtonProps",
+            "fileName": "src/components/Button.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-card": {
+    "id": "acme-card",
+    "name": "Card",
+    "path": "./src/components/Card.stories.tsx",
+    "description": "A bordered surface that groups related content under an optional title.",
+    "jsDocTags": {},
+    "argTypes": {
+      "title": {
+        "name": "title",
+        "description": "Short title shown at the top of the card.",
+        "type": {
+          "required": false,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "subtitle": {
+        "name": "subtitle",
+        "description": "One line of supporting text below the title.",
+        "type": {
+          "required": false,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "children": {
+        "name": "children",
+        "description": "The card content.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Card",
+      "exportName": "Card",
+      "filePath": "src/components/Card.tsx",
+      "description": "A bordered surface that groups related content under an optional title.",
+      "jsDocTags": {},
+      "props": {
+        "title": {
+          "name": "title",
+          "required": false,
+          "type": {
+            "name": "string"
+          },
+          "description": "Short title shown at the top of the card.",
+          "defaultValue": null,
+          "parent": {
+            "name": "CardProps",
+            "fileName": "src/components/Card.tsx"
+          },
+          "declarations": [
+            {
+              "name": "CardProps",
+              "fileName": "src/components/Card.tsx"
+            }
+          ]
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "required": false,
+          "type": {
+            "name": "string"
+          },
+          "description": "One line of supporting text below the title.",
+          "defaultValue": null,
+          "parent": {
+            "name": "CardProps",
+            "fileName": "src/components/Card.tsx"
+          },
+          "declarations": [
+            {
+              "name": "CardProps",
+              "fileName": "src/components/Card.tsx"
+            }
+          ]
+        },
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The card content.",
+          "defaultValue": null,
+          "parent": {
+            "name": "CardProps",
+            "fileName": "src/components/Card.tsx"
+          },
+          "declarations": [
+            {
+              "name": "CardProps",
+              "fileName": "src/components/Card.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-datatable": {
+    "id": "acme-datatable",
+    "name": "DataTable",
+    "path": "./src/components/DataTable.stories.tsx",
+    "description": "A simple table for tabular records.",
+    "jsDocTags": {},
+    "argTypes": {
+      "columns": {
+        "name": "columns",
+        "description": "The columns, in display order.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "DataTableColumn[]"
+        },
+        "table": {
+          "type": {
+            "summary": "DataTableColumn[]"
+          }
+        }
+      },
+      "rows": {
+        "name": "rows",
+        "description": "One object per row, keyed by column `key`.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "Record<string, string | number>[]"
+        },
+        "table": {
+          "type": {
+            "summary": "Record<string, string | number>[]"
+          }
+        }
+      },
+      "caption": {
+        "name": "caption",
+        "description": "A short description of the table shown above it.",
+        "type": {
+          "required": false,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "DataTable",
+      "exportName": "DataTable",
+      "filePath": "src/components/DataTable.tsx",
+      "description": "A simple table for tabular records.",
+      "jsDocTags": {},
+      "props": {
+        "columns": {
+          "name": "columns",
+          "required": true,
+          "type": {
+            "name": "DataTableColumn[]"
+          },
+          "description": "The columns, in display order.",
+          "defaultValue": null,
+          "parent": {
+            "name": "DataTableProps",
+            "fileName": "src/components/DataTable.tsx"
+          },
+          "declarations": [
+            {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable.tsx"
+            }
+          ]
+        },
+        "rows": {
+          "name": "rows",
+          "required": true,
+          "type": {
+            "name": "Record<string, string | number>[]"
+          },
+          "description": "One object per row, keyed by column `key`.",
+          "defaultValue": null,
+          "parent": {
+            "name": "DataTableProps",
+            "fileName": "src/components/DataTable.tsx"
+          },
+          "declarations": [
+            {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable.tsx"
+            }
+          ]
+        },
+        "caption": {
+          "name": "caption",
+          "required": false,
+          "type": {
+            "name": "string"
+          },
+          "description": "A short description of the table shown above it.",
+          "defaultValue": null,
+          "parent": {
+            "name": "DataTableProps",
+            "fileName": "src/components/DataTable.tsx"
+          },
+          "declarations": [
+            {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-grid": {
+    "id": "acme-grid",
+    "name": "Grid",
+    "path": "./src/components/Grid.stories.tsx",
+    "description": "Places its children into equal-width columns. Use it for rows of stats or cards.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The components to place into the grid cells, in order.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "columns": {
+        "name": "columns",
+        "description": "Number of equal-width columns.",
+        "type": {
+          "required": false,
+          "raw": "1 | 2 | 3 | 4",
+          "name": "enum",
+          "value": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "1 | 2 | 3 | 4"
+          },
+          "defaultValue": {
+            "summary": "2"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Grid",
+      "exportName": "Grid",
+      "filePath": "src/components/Grid.tsx",
+      "description": "Places its children into equal-width columns. Use it for rows of stats or cards.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The components to place into the grid cells, in order.",
+          "defaultValue": null,
+          "parent": {
+            "name": "GridProps",
+            "fileName": "src/components/Grid.tsx"
+          },
+          "declarations": [
+            {
+              "name": "GridProps",
+              "fileName": "src/components/Grid.tsx"
+            }
+          ]
+        },
+        "columns": {
+          "name": "columns",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "1 | 2 | 3 | 4",
+            "value": [
+              {
+                "value": "1"
+              },
+              {
+                "value": "2"
+              },
+              {
+                "value": "3"
+              },
+              {
+                "value": "4"
+              }
+            ]
+          },
+          "description": "Number of equal-width columns.",
+          "defaultValue": {
+            "value": "2"
+          },
+          "parent": {
+            "name": "GridProps",
+            "fileName": "src/components/Grid.tsx"
+          },
+          "declarations": [
+            {
+              "name": "GridProps",
+              "fileName": "src/components/Grid.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-heading": {
+    "id": "acme-heading",
+    "name": "Heading",
+    "path": "./src/components/Heading.stories.tsx",
+    "description": "A page or section heading.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The heading text.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "level": {
+        "name": "level",
+        "description": "Heading rank. Use `1` once per page, `2` for sections and `3` inside cards.",
+        "type": {
+          "required": false,
+          "raw": "1 | 2 | 3",
+          "name": "enum",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "1 | 2 | 3"
+          },
+          "defaultValue": {
+            "summary": "2"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Heading",
+      "exportName": "Heading",
+      "filePath": "src/components/Heading.tsx",
+      "description": "A page or section heading.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The heading text.",
+          "defaultValue": null,
+          "parent": {
+            "name": "HeadingProps",
+            "fileName": "src/components/Heading.tsx"
+          },
+          "declarations": [
+            {
+              "name": "HeadingProps",
+              "fileName": "src/components/Heading.tsx"
+            }
+          ]
+        },
+        "level": {
+          "name": "level",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "1 | 2 | 3",
+            "value": [
+              {
+                "value": "1"
+              },
+              {
+                "value": "2"
+              },
+              {
+                "value": "3"
+              }
+            ]
+          },
+          "description": "Heading rank. Use `1` once per page, `2` for sections and `3` inside cards.",
+          "defaultValue": {
+            "value": "2"
+          },
+          "parent": {
+            "name": "HeadingProps",
+            "fileName": "src/components/Heading.tsx"
+          },
+          "declarations": [
+            {
+              "name": "HeadingProps",
+              "fileName": "src/components/Heading.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-progressbar": {
+    "id": "acme-progressbar",
+    "name": "ProgressBar",
+    "path": "./src/components/ProgressBar.stories.tsx",
+    "description": "Shows progress toward a goal as a labeled horizontal bar.",
+    "jsDocTags": {},
+    "argTypes": {
+      "label": {
+        "name": "label",
+        "description": "What is being measured, for example \"Storage used\".",
+        "type": {
+          "required": true,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "value": {
+        "name": "value",
+        "description": "Completion from 0 to 100.",
+        "type": {
+          "required": true,
+          "name": "number"
+        },
+        "table": {
+          "type": {
+            "summary": "number"
+          }
+        }
+      },
+      "tone": {
+        "name": "tone",
+        "description": "Color of the filled part.",
+        "type": {
+          "required": false,
+          "raw": "\"success\" | \"warning\" | \"danger\" | \"primary\"",
+          "name": "enum",
+          "value": [
+            "success",
+            "warning",
+            "danger",
+            "primary"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"success\" | \"warning\" | \"danger\" | \"primary\""
+          },
+          "defaultValue": {
+            "summary": "'primary'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "ProgressBar",
+      "exportName": "ProgressBar",
+      "filePath": "src/components/ProgressBar.tsx",
+      "description": "Shows progress toward a goal as a labeled horizontal bar.",
+      "jsDocTags": {},
+      "props": {
+        "label": {
+          "name": "label",
+          "required": true,
+          "type": {
+            "name": "string"
+          },
+          "description": "What is being measured, for example \"Storage used\".",
+          "defaultValue": null,
+          "parent": {
+            "name": "ProgressBarProps",
+            "fileName": "src/components/ProgressBar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar.tsx"
+            }
+          ]
+        },
+        "value": {
+          "name": "value",
+          "required": true,
+          "type": {
+            "name": "number"
+          },
+          "description": "Completion from 0 to 100.",
+          "defaultValue": null,
+          "parent": {
+            "name": "ProgressBarProps",
+            "fileName": "src/components/ProgressBar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar.tsx"
+            }
+          ]
+        },
+        "tone": {
+          "name": "tone",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"success\" | \"warning\" | \"danger\" | \"primary\"",
+            "value": [
+              {
+                "value": "\"success\""
+              },
+              {
+                "value": "\"warning\""
+              },
+              {
+                "value": "\"danger\""
+              },
+              {
+                "value": "\"primary\""
+              }
+            ]
+          },
+          "description": "Color of the filled part.",
+          "defaultValue": {
+            "value": "'primary'"
+          },
+          "parent": {
+            "name": "ProgressBarProps",
+            "fileName": "src/components/ProgressBar.tsx"
+          },
+          "declarations": [
+            {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-stack": {
+    "id": "acme-stack",
+    "name": "Stack",
+    "path": "./src/components/Stack.stories.tsx",
+    "description": "Lays out its children along one axis with consistent spacing. The default page-level container.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The components to lay out, in order.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "direction": {
+        "name": "direction",
+        "description": "Layout axis. Use `horizontal` for a row of small items such as badges and buttons.",
+        "type": {
+          "required": false,
+          "raw": "\"vertical\" | \"horizontal\"",
+          "name": "enum",
+          "value": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"vertical\" | \"horizontal\""
+          },
+          "defaultValue": {
+            "summary": "'vertical'"
+          }
+        }
+      },
+      "gap": {
+        "name": "gap",
+        "description": "Space between the children.",
+        "type": {
+          "required": false,
+          "raw": "\"sm\" | \"md\" | \"lg\"",
+          "name": "enum",
+          "value": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"sm\" | \"md\" | \"lg\""
+          },
+          "defaultValue": {
+            "summary": "'md'"
+          }
+        }
+      },
+      "align": {
+        "name": "align",
+        "description": "Cross-axis alignment of the children.",
+        "type": {
+          "required": false,
+          "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+          "name": "enum",
+          "value": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"start\" | \"center\" | \"end\" | \"stretch\""
+          },
+          "defaultValue": {
+            "summary": "'stretch'"
+          }
+        }
+      },
+      "spread": {
+        "name": "spread",
+        "description": "Pushes the first and last child to opposite edges.",
+        "type": {
+          "required": false,
+          "name": "boolean"
+        },
+        "table": {
+          "type": {
+            "summary": "boolean"
+          },
+          "defaultValue": {
+            "summary": "false"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Stack",
+      "exportName": "Stack",
+      "filePath": "src/components/Stack.tsx",
+      "description": "Lays out its children along one axis with consistent spacing. The default page-level container.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The components to lay out, in order.",
+          "defaultValue": null,
+          "parent": {
+            "name": "StackProps",
+            "fileName": "src/components/Stack.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StackProps",
+              "fileName": "src/components/Stack.tsx"
+            }
+          ]
+        },
+        "direction": {
+          "name": "direction",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"vertical\" | \"horizontal\"",
+            "value": [
+              {
+                "value": "\"vertical\""
+              },
+              {
+                "value": "\"horizontal\""
+              }
+            ]
+          },
+          "description": "Layout axis. Use `horizontal` for a row of small items such as badges and buttons.",
+          "defaultValue": {
+            "value": "'vertical'"
+          },
+          "parent": {
+            "name": "StackProps",
+            "fileName": "src/components/Stack.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StackProps",
+              "fileName": "src/components/Stack.tsx"
+            }
+          ]
+        },
+        "gap": {
+          "name": "gap",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "value": [
+              {
+                "value": "\"sm\""
+              },
+              {
+                "value": "\"md\""
+              },
+              {
+                "value": "\"lg\""
+              }
+            ]
+          },
+          "description": "Space between the children.",
+          "defaultValue": {
+            "value": "'md'"
+          },
+          "parent": {
+            "name": "StackProps",
+            "fileName": "src/components/Stack.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StackProps",
+              "fileName": "src/components/Stack.tsx"
+            }
+          ]
+        },
+        "align": {
+          "name": "align",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+            "value": [
+              {
+                "value": "\"start\""
+              },
+              {
+                "value": "\"center\""
+              },
+              {
+                "value": "\"end\""
+              },
+              {
+                "value": "\"stretch\""
+              }
+            ]
+          },
+          "description": "Cross-axis alignment of the children.",
+          "defaultValue": {
+            "value": "'stretch'"
+          },
+          "parent": {
+            "name": "StackProps",
+            "fileName": "src/components/Stack.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StackProps",
+              "fileName": "src/components/Stack.tsx"
+            }
+          ]
+        },
+        "spread": {
+          "name": "spread",
+          "required": false,
+          "type": {
+            "name": "boolean"
+          },
+          "description": "Pushes the first and last child to opposite edges.",
+          "defaultValue": {
+            "value": "false"
+          },
+          "parent": {
+            "name": "StackProps",
+            "fileName": "src/components/Stack.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StackProps",
+              "fileName": "src/components/Stack.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-stat": {
+    "id": "acme-stat",
+    "name": "Stat",
+    "path": "./src/components/Stat.stories.tsx",
+    "description": "A single key figure with its label and an optional change indicator.",
+    "jsDocTags": {},
+    "argTypes": {
+      "label": {
+        "name": "label",
+        "description": "What the number measures, for example \"Monthly revenue\".",
+        "type": {
+          "required": true,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "value": {
+        "name": "value",
+        "description": "The formatted value, for example \"$48.2k\" or \"1,204\".",
+        "type": {
+          "required": true,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "delta": {
+        "name": "delta",
+        "description": "The formatted change against the previous period, for example \"+12.4%\".",
+        "type": {
+          "required": false,
+          "name": "string"
+        },
+        "table": {
+          "type": {
+            "summary": "string"
+          }
+        }
+      },
+      "trend": {
+        "name": "trend",
+        "description": "Direction of the change. It sets the color of the delta.",
+        "type": {
+          "required": false,
+          "raw": "\"flat\" | \"up\" | \"down\"",
+          "name": "enum",
+          "value": [
+            "flat",
+            "up",
+            "down"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"flat\" | \"up\" | \"down\""
+          },
+          "defaultValue": {
+            "summary": "'flat'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Stat",
+      "exportName": "Stat",
+      "filePath": "src/components/Stat.tsx",
+      "description": "A single key figure with its label and an optional change indicator.",
+      "jsDocTags": {},
+      "props": {
+        "label": {
+          "name": "label",
+          "required": true,
+          "type": {
+            "name": "string"
+          },
+          "description": "What the number measures, for example \"Monthly revenue\".",
+          "defaultValue": null,
+          "parent": {
+            "name": "StatProps",
+            "fileName": "src/components/Stat.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StatProps",
+              "fileName": "src/components/Stat.tsx"
+            }
+          ]
+        },
+        "value": {
+          "name": "value",
+          "required": true,
+          "type": {
+            "name": "string"
+          },
+          "description": "The formatted value, for example \"$48.2k\" or \"1,204\".",
+          "defaultValue": null,
+          "parent": {
+            "name": "StatProps",
+            "fileName": "src/components/Stat.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StatProps",
+              "fileName": "src/components/Stat.tsx"
+            }
+          ]
+        },
+        "delta": {
+          "name": "delta",
+          "required": false,
+          "type": {
+            "name": "string"
+          },
+          "description": "The formatted change against the previous period, for example \"+12.4%\".",
+          "defaultValue": null,
+          "parent": {
+            "name": "StatProps",
+            "fileName": "src/components/Stat.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StatProps",
+              "fileName": "src/components/Stat.tsx"
+            }
+          ]
+        },
+        "trend": {
+          "name": "trend",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"flat\" | \"up\" | \"down\"",
+            "value": [
+              {
+                "value": "\"flat\""
+              },
+              {
+                "value": "\"up\""
+              },
+              {
+                "value": "\"down\""
+              }
+            ]
+          },
+          "description": "Direction of the change. It sets the color of the delta.",
+          "defaultValue": {
+            "value": "'flat'"
+          },
+          "parent": {
+            "name": "StatProps",
+            "fileName": "src/components/Stat.tsx"
+          },
+          "declarations": [
+            {
+              "name": "StatProps",
+              "fileName": "src/components/Stat.tsx"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acme-text": {
+    "id": "acme-text",
+    "name": "Text",
+    "path": "./src/components/Text.stories.tsx",
+    "description": "A paragraph of body text.",
+    "jsDocTags": {},
+    "argTypes": {
+      "children": {
+        "name": "children",
+        "description": "The text to show.",
+        "type": {
+          "required": true,
+          "name": "other",
+          "value": "ReactNode"
+        },
+        "table": {
+          "type": {
+            "summary": "ReactNode"
+          }
+        }
+      },
+      "tone": {
+        "name": "tone",
+        "description": "Use `muted` for secondary information.",
+        "type": {
+          "required": false,
+          "raw": "\"default\" | \"muted\"",
+          "name": "enum",
+          "value": [
+            "default",
+            "muted"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"default\" | \"muted\""
+          },
+          "defaultValue": {
+            "summary": "'default'"
+          }
+        }
+      },
+      "size": {
+        "name": "size",
+        "description": "Text size.",
+        "type": {
+          "required": false,
+          "raw": "\"sm\" | \"md\"",
+          "name": "enum",
+          "value": [
+            "sm",
+            "md"
+          ]
+        },
+        "table": {
+          "type": {
+            "summary": "\"sm\" | \"md\""
+          },
+          "defaultValue": {
+            "summary": "'md'"
+          }
+        }
+      }
+    },
+    "reactComponentMeta": {
+      "displayName": "Text",
+      "exportName": "Text",
+      "filePath": "src/components/Text.tsx",
+      "description": "A paragraph of body text.",
+      "jsDocTags": {},
+      "props": {
+        "children": {
+          "name": "children",
+          "required": true,
+          "type": {
+            "name": "ReactNode"
+          },
+          "description": "The text to show.",
+          "defaultValue": null,
+          "parent": {
+            "name": "TextProps",
+            "fileName": "src/components/Text.tsx"
+          },
+          "declarations": [
+            {
+              "name": "TextProps",
+              "fileName": "src/components/Text.tsx"
+            }
+          ]
+        },
+        "tone": {
+          "name": "tone",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"default\" | \"muted\"",
+            "value": [
+              {
+                "value": "\"default\""
+              },
+              {
+                "value": "\"muted\""
+              }
+            ]
+          },
+          "description": "Use `muted` for secondary information.",
+          "defaultValue": {
+            "value": "'default'"
+          },
+          "parent": {
+            "name": "TextProps",
+            "fileName": "src/components/Text.tsx"
+          },
+          "declarations": [
+            {
+              "name": "TextProps",
+              "fileName": "src/components/Text.tsx"
+            }
+          ]
+        },
+        "size": {
+          "name": "size",
+          "required": false,
+          "type": {
+            "name": "enum",
+            "raw": "\"sm\" | \"md\"",
+            "value": [
+              {
+                "value": "\"sm\""
+              },
+              {
+                "value": "\"md\""
+              }
+            ]
+          },
+          "description": "Text size.",
+          "defaultValue": {
+            "value": "'md'"
+          },
+          "parent": {
+            "name": "TextProps",
+            "fileName": "src/components/Text.tsx"
+          },
+          "declarations": [
+            {
+              "name": "TextProps",
+              "fileName": "src/components/Text.tsx"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

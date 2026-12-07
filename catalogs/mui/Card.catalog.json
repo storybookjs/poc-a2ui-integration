@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Card.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Card.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Card",
+  "description": "The Card component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Card": {
+      "type": "object",
+      "description": "Demos:\n\n- [Card](https://v7.mui.com/material-ui/react-card/)\n\nAPI:\n\n- [Card API](https://v7.mui.com/material-ui/api/card/)\n- inherits [Paper API](https://v7.mui.com/material-ui/api/paper/)",
+      "properties": {
+        "component": {
+          "const": "Card"
+        },
+        "raised": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the card will use raised styling.",
+          "default": false
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The content of the component."
+        },
+        "elevation": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Shadow depth, corresponds to `dp` in the spec.\nIt accepts values between 0 and 24 inclusive.",
+          "default": 1
+        },
+        "square": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, rounded corners are disabled.",
+          "default": false
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "elevation",
+            "outlined"
+          ],
+          "description": "The variant to use.",
+          "default": "elevation"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Card"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

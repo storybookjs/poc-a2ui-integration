@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Button.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Button.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Button",
+  "description": "The Button component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Button": {
+      "type": "object",
+      "description": "Triggers an action.",
+      "properties": {
+        "component": {
+          "const": "Button"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The button label."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "ghost"
+          ],
+          "description": "Visual weight. Use `primary` for the single main action of a view.",
+          "default": "secondary"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Control size.",
+          "default": "md"
+        },
+        "disabled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "Prevents interaction and dims the button.",
+          "default": false
+        },
+        "onClick": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Called when the user activates the button."
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Button"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

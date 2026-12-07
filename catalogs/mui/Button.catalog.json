@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Button.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Button.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Button",
+  "description": "The Button component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Button": {
+      "type": "object",
+      "description": "Demos:\n\n- [Button Group](https://v7.mui.com/material-ui/react-button-group/)\n- [Button](https://v7.mui.com/material-ui/react-button/)\n- [Menubar](https://v7.mui.com/material-ui/react-menubar/)\n- [Number Field](https://v7.mui.com/material-ui/react-number-field/)\n\nAPI:\n\n- [Button API](https://v7.mui.com/material-ui/api/button/)\n- inherits [ButtonBase API](https://v7.mui.com/material-ui/api/button-base/)",
+      "properties": {
+        "component": {
+          "const": "Button"
+        },
+        "href": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The URL to link to when the button is clicked.\nIf defined, an `a` element will be used as the root node."
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The content of the component."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "inherit",
+            "primary",
+            "secondary",
+            "success",
+            "error",
+            "info",
+            "warning"
+          ],
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "default": "primary"
+        },
+        "disabled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the component is disabled.",
+          "default": false
+        },
+        "disableElevation": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, no elevation is used.",
+          "default": false
+        },
+        "disableFocusRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the  keyboard focus ripple is disabled.",
+          "default": false
+        },
+        "endIcon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Element placed after the children."
+        },
+        "fullWidth": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the button will take up the full width of its container.",
+          "default": false
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "If `true`, the loading indicator is visible and the button is disabled.\nIf `true | false`, the loading wrapper is always rendered before the children to prevent [Google Translation Crash](https://github.com/mui/material-ui/issues/27853)."
+        },
+        "loadingIndicator": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Element placed before the children if the button is in loading state.\nThe node should contain an element with `role=\"progressbar\"` with an accessible name.\nBy default, it renders a `CircularProgress` that is labeled by the button itself."
+        },
+        "loadingPosition": {
+          "type": "string",
+          "enum": [
+            "center",
+            "start",
+            "end"
+          ],
+          "description": "The loading indicator can be positioned on the start, end, or the center of the button.",
+          "default": "center"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "description": "The size of the component.\n`small` is equivalent to the dense button styling.",
+          "default": "medium"
+        },
+        "startIcon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Element placed before the children."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "text",
+            "outlined",
+            "contained"
+          ],
+          "description": "The variant to use.",
+          "default": "text"
+        },
+        "centerRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+          "default": false
+        },
+        "disableRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the ripple effect is disabled.\n\n⚠️ Without a ripple there is no styling for :focus-visible by default. Be sure\nto highlight the element by applying separate styles with the `.Mui-focusVisible` class.",
+          "default": false
+        },
+        "disableTouchRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the touch ripple effect is disabled.",
+          "default": false
+        },
+        "focusRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the base button will have a keyboard focus ripple.",
+          "default": false
+        },
+        "focusVisibleClassName": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed."
+        }
+      },
+      "required": [
+        "component",
+        "href"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Button"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

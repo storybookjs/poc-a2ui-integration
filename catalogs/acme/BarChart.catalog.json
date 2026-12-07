@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/BarChart.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/BarChart.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: BarChart",
+  "description": "The BarChart component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "BarChart": {
+      "type": "object",
+      "description": "A vertical bar chart for comparing a handful of categories.",
+      "properties": {
+        "component": {
+          "const": "BarChart"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Category name shown under the bar."
+              },
+              "value": {
+                "type": "number",
+                "description": "Height of the bar, in the unit of the chart."
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "description": "One entry per bar, in display order."
+        },
+        "height": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Height of the plot area in pixels.",
+          "default": 160
+        },
+        "showValues": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "Shows each value above its bar.",
+          "default": true
+        }
+      },
+      "required": [
+        "component",
+        "data"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/BarChart"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

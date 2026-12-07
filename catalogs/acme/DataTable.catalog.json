@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/DataTable.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/DataTable.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: DataTable",
+  "description": "The DataTable component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "DataTable": {
+      "type": "object",
+      "description": "A simple table for tabular records.",
+      "properties": {
+        "component": {
+          "const": "DataTable"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "Key of the row field this column shows."
+              },
+              "label": {
+                "type": "string",
+                "description": "Column header text."
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right"
+                ],
+                "description": "Text alignment. Use `right` for numbers."
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The columns, in display order."
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "description": "One object per row, keyed by column `key`."
+        },
+        "caption": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "A short description of the table shown above it."
+        }
+      },
+      "required": [
+        "component",
+        "columns",
+        "rows"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/DataTable"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

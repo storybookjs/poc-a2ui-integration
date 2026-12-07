@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/LinearProgress.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/LinearProgress.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: LinearProgress",
+  "description": "The LinearProgress component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "LinearProgress": {
+      "type": "object",
+      "description": "## ARIA\n\nIf the progress bar is describing the loading progress of a particular region of a page,\nyou should use `aria-describedby` to point to the progress bar, and set the `aria-busy`\nattribute to `true` on that region until it has finished loading.\n\nDemos:\n\n- [Progress](https://v7.mui.com/material-ui/react-progress/)\n\nAPI:\n\n- [LinearProgress API](https://v7.mui.com/material-ui/api/linear-progress/)",
+      "properties": {
+        "component": {
+          "const": "LinearProgress"
+        },
+        "classes": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "description": "Styles applied to the root element."
+            },
+            "colorPrimary": {
+              "type": "string",
+              "description": "Styles applied to the root and bar2 element if `color=\"primary\"`; bar2 if `variant=\"buffer\"`."
+            },
+            "colorSecondary": {
+              "type": "string",
+              "description": "Styles applied to the root and bar2 elements if `color=\"secondary\"`; bar2 if `variant=\"buffer\"`."
+            },
+            "determinate": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"determinate\"`."
+            },
+            "indeterminate": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"indeterminate\"`."
+            },
+            "buffer": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"buffer\"`."
+            },
+            "query": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"query\"`."
+            },
+            "dashed": {
+              "type": "string",
+              "description": "Styles applied to the additional bar element if `variant=\"buffer\"`."
+            },
+            "dashedColorPrimary": {
+              "type": "string",
+              "description": "Styles applied to the additional bar element if `variant=\"buffer\"` and `color=\"primary\"`."
+            },
+            "dashedColorSecondary": {
+              "type": "string",
+              "description": "Styles applied to the additional bar element if `variant=\"buffer\"` and `color=\"secondary\"`."
+            },
+            "bar": {
+              "type": "string",
+              "description": "Styles applied to the layered bar1 and bar2 elements."
+            },
+            "bar1": {
+              "type": "string",
+              "description": "Styles applied to the bar1 element."
+            },
+            "bar2": {
+              "type": "string",
+              "description": "Styles applied to the bar2 element."
+            },
+            "barColorPrimary": {
+              "type": "string",
+              "description": "Styles applied to the bar elements if `color=\"primary\"`; bar2 if `variant` not \"buffer\"."
+            },
+            "barColorSecondary": {
+              "type": "string",
+              "description": "Styles applied to the bar elements if `color=\"secondary\"`; bar2 if `variant` not \"buffer\"."
+            },
+            "bar1Indeterminate": {
+              "type": "string",
+              "description": "Styles applied to the bar1 element if `variant=\"indeterminate or query\"`."
+            },
+            "bar1Determinate": {
+              "type": "string",
+              "description": "Styles applied to the bar1 element if `variant=\"determinate\"`."
+            },
+            "bar1Buffer": {
+              "type": "string",
+              "description": "Styles applied to the bar1 element if `variant=\"buffer\"`."
+            },
+            "bar2Indeterminate": {
+              "type": "string",
+              "description": "Styles applied to the bar2 element if `variant=\"indeterminate or query\"`."
+            },
+            "bar2Buffer": {
+              "type": "string",
+              "description": "Styles applied to the bar2 element if `variant=\"buffer\"`."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Override or extend the styles applied to the component."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "error",
+            "info",
+            "success",
+            "warning",
+            "inherit"
+          ],
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "default": "primary"
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "The value of the progress indicator for the determinate and buffer variants.\nValue between 0 and 100."
+        },
+        "valueBuffer": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "The value for the buffer variant.\nValue between 0 and 100."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "determinate",
+            "indeterminate",
+            "buffer",
+            "query"
+          ],
+          "description": "The variant to use.\nUse indeterminate or query when there is no progress value.",
+          "default": "indeterminate"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/LinearProgress"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

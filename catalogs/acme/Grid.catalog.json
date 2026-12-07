@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Grid.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Grid.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Grid",
+  "description": "The Grid component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Grid": {
+      "type": "object",
+      "description": "Places its children into equal-width columns. Use it for rows of stats or cards.",
+      "properties": {
+        "component": {
+          "const": "Grid"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The components to place into the grid cells, in order."
+        },
+        "columns": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Number of equal-width columns.",
+          "default": 2
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Grid"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

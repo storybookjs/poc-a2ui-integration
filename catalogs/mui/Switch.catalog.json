@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Switch.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Switch.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Switch",
+  "description": "The Switch component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Switch": {
+      "type": "object",
+      "description": "Demos:\n\n- [Switch](https://v7.mui.com/material-ui/react-switch/)\n- [Transfer List](https://v7.mui.com/material-ui/react-transfer-list/)\n\nAPI:\n\n- [Switch API](https://v7.mui.com/material-ui/api/switch/)\n- inherits [IconButton API](https://v7.mui.com/material-ui/api/icon-button/)",
+      "properties": {
+        "component": {
+          "const": "Switch"
+        },
+        "checkedIcon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The icon to display when the component is checked."
+        },
+        "classes": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "description": "Styles applied to the root element."
+            },
+            "edgeStart": {
+              "type": "string",
+              "description": "Styles applied to the root element if `edge=\"start\"`."
+            },
+            "edgeEnd": {
+              "type": "string",
+              "description": "Styles applied to the root element if `edge=\"end\"`."
+            },
+            "switchBase": {
+              "type": "string",
+              "description": "Styles applied to the internal `SwitchBase` component's `root` class."
+            },
+            "colorPrimary": {
+              "type": "string",
+              "description": "Styles applied to the internal SwitchBase component's root element if `color=\"primary\"`."
+            },
+            "colorSecondary": {
+              "type": "string",
+              "description": "Styles applied to the internal SwitchBase component's root element if `color=\"secondary\"`."
+            },
+            "sizeSmall": {
+              "type": "string",
+              "description": "Styles applied to the root element if `size=\"small\"`."
+            },
+            "sizeMedium": {
+              "type": "string",
+              "description": "Styles applied to the root element if `size=\"medium\"`."
+            },
+            "checked": {
+              "type": "string",
+              "description": "State class applied to the internal `SwitchBase` component's `checked` class."
+            },
+            "disabled": {
+              "type": "string",
+              "description": "State class applied to the internal SwitchBase component's disabled class."
+            },
+            "input": {
+              "type": "string",
+              "description": "Styles applied to the internal SwitchBase component's input element."
+            },
+            "thumb": {
+              "type": "string",
+              "description": "Styles used to create the thumb passed to the internal `SwitchBase` component `icon` prop."
+            },
+            "track": {
+              "type": "string",
+              "description": "Styles applied to the track element."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Override or extend the styles applied to the component."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "error",
+            "info",
+            "success",
+            "warning",
+            "default"
+          ],
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "default": "primary"
+        },
+        "disabled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the component is disabled.",
+          "default": false
+        },
+        "icon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The icon to display when the component is unchecked."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "small",
+            "medium"
+          ],
+          "description": "The size of the component.\n`small` is equivalent to the dense switch styling.",
+          "default": "medium"
+        },
+        "centerRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+          "default": false
+        },
+        "disableRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the ripple effect is disabled.",
+          "default": false
+        },
+        "disableTouchRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the touch ripple effect is disabled.",
+          "default": false
+        },
+        "focusRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the base button will have a keyboard focus ripple.",
+          "default": false
+        },
+        "focusVisibleClassName": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed."
+        },
+        "name": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Name attribute of the `input` element."
+        },
+        "defaultChecked": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "The default checked state. Use when the component is not controlled."
+        },
+        "id": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The id of the `input` element."
+        },
+        "onChange": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Callback fired when the state is changed."
+        },
+        "checked": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the component is checked."
+        },
+        "disableFocusRipple": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the  keyboard focus ripple is disabled.",
+          "default": false
+        },
+        "edge": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "end",
+                "start"
+              ]
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "description": "If given, uses a negative margin to counteract the padding on one\nside (this is often helpful for aligning the left or right\nside of the icon with content above or below, without ruining the border\nsize and shape).",
+          "default": false
+        },
+        "required": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the `input` element is required.",
+          "default": false
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Switch"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/ProgressBar.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/ProgressBar.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: ProgressBar",
+  "description": "The ProgressBar component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "ProgressBar": {
+      "type": "object",
+      "description": "Shows progress toward a goal as a labeled horizontal bar.",
+      "properties": {
+        "component": {
+          "const": "ProgressBar"
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "What is being measured, for example \"Storage used\"."
+        },
+        "value": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Completion from 0 to 100."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "success",
+            "warning",
+            "danger",
+            "primary"
+          ],
+          "description": "Color of the filled part.",
+          "default": "primary"
+        }
+      },
+      "required": [
+        "component",
+        "label",
+        "value"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/ProgressBar"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Heading.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Heading.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Heading",
+  "description": "The Heading component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Heading": {
+      "type": "object",
+      "description": "A page or section heading.",
+      "properties": {
+        "component": {
+          "const": "Heading"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The heading text."
+        },
+        "level": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "Heading rank. Use `1` once per page, `2` for sections and `3` inside cards.",
+          "default": 2
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Heading"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

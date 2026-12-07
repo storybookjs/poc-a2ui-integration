@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Card.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Card.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Card",
+  "description": "The Card component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Card": {
+      "type": "object",
+      "description": "A bordered surface that groups related content under an optional title.",
+      "properties": {
+        "component": {
+          "const": "Card"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Short title shown at the top of the card."
+        },
+        "subtitle": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "One line of supporting text below the title."
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The card content."
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Card"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

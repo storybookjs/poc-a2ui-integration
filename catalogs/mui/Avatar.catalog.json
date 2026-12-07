@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Avatar.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Avatar.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Avatar",
+  "description": "The Avatar component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Avatar": {
+      "type": "object",
+      "description": "Demos:\n\n- [Avatar](https://v7.mui.com/material-ui/react-avatar/)\n\nAPI:\n\n- [Avatar API](https://v7.mui.com/material-ui/api/avatar/)",
+      "properties": {
+        "component": {
+          "const": "Avatar"
+        },
+        "alt": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Used in combination with `src` or `srcSet` to\nprovide an alt attribute for the rendered `img` element."
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Used to render icon or text elements inside the Avatar if `src` is not set.\nThis can be an element, or just a string."
+        },
+        "sizes": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The `sizes` attribute for the `img` element."
+        },
+        "src": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The `src` attribute for the `img` element."
+        },
+        "srcSet": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The `srcSet` attribute for the `img` element.\nUse this attribute for responsive image display."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "circular",
+            "rounded",
+            "square"
+          ],
+          "description": "The shape of the avatar.",
+          "default": "circular"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Avatar"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Chip.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Chip.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Chip",
+  "description": "The Chip component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Chip": {
+      "type": "object",
+      "description": "Chips represent complex entities in small blocks, such as a contact.\n\nDemos:\n\n- [Chip](https://v7.mui.com/material-ui/react-chip/)\n\nAPI:\n\n- [Chip API](https://v7.mui.com/material-ui/api/chip/)",
+      "properties": {
+        "component": {
+          "const": "Chip"
+        },
+        "avatar": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The Avatar element to display."
+        },
+        "clickable": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the chip will appear clickable, and will raise when pressed,\neven if the onClick prop is not defined.\nIf `false`, the chip will not appear clickable, even if onClick prop is defined.\nThis can be used, for example,\nalong with the component prop to indicate an anchor Chip is clickable.\nNote: this controls the UI and does not affect the onClick event."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "default",
+            "primary",
+            "secondary",
+            "error",
+            "info",
+            "success",
+            "warning"
+          ],
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "default": "default"
+        },
+        "deleteIcon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Override the default delete icon element. Shown only if `onDelete` is set."
+        },
+        "disabled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the component is disabled.",
+          "default": false
+        },
+        "icon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Icon element."
+        },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The content of the component."
+        },
+        "onDelete": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Callback fired when the delete icon is clicked.\nIf set, the delete icon will be shown."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "small",
+            "medium"
+          ],
+          "description": "The size of the component.",
+          "default": "medium"
+        },
+        "skipFocusWhenDisabled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, allows the disabled chip to escape focus.\nIf `false`, allows the disabled chip to receive focus.",
+          "default": false
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "outlined",
+            "filled"
+          ],
+          "description": "The variant to use.",
+          "default": "filled"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Chip"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

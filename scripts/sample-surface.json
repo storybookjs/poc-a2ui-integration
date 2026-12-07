@@ -1,0 +1,65 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "composer",
+      "catalogId": "http://localhost:6016/a2ui/catalog.json",
+      "components": [
+        { "id": "root", "component": "Stack", "gap": "lg", "children": ["header", "kpis", "middle", "customers"] },
+        { "id": "header", "component": "Stack", "gap": "sm", "children": ["title", "intro"] },
+        { "id": "title", "component": "Heading", "level": 1, "children": "Sales dashboard" },
+        { "id": "intro", "component": "Text", "tone": "muted", "children": "Performance overview for the last 30 days." },
+        { "id": "kpis", "component": "Grid", "columns": 4, "children": ["orders", "customers_new", "revenue", "order_value"] },
+        { "id": "orders", "component": "Stat", "label": "Orders", "value": "1,204", "delta": "+8.1%", "trend": "up" },
+        { "id": "customers_new", "component": "Stat", "label": "New customers", "value": "312", "delta": "-2.3%", "trend": "down" },
+        { "id": "revenue", "component": "Stat", "label": "Monthly revenue", "value": "$48.2k", "delta": "+12.4%", "trend": "up" },
+        { "id": "order_value", "component": "Stat", "label": "Avg. order value", "value": "$40.03", "delta": "0.0%", "trend": "flat" },
+        { "id": "middle", "component": "Grid", "columns": 2, "children": ["orders_card", "storage_card"] },
+        { "id": "orders_card", "component": "Card", "title": "Weekly orders", "subtitle": "Orders per day this week", "children": ["orders_chart"] },
+        {
+          "id": "orders_chart",
+          "component": "BarChart",
+          "showValues": true,
+          "data": [
+            { "label": "Mon", "value": 182 },
+            { "label": "Tue", "value": 214 },
+            { "label": "Wed", "value": 196 },
+            { "label": "Thu", "value": 243 },
+            { "label": "Fri", "value": 268 },
+            { "label": "Sat", "value": 157 },
+            { "label": "Sun", "value": 144 }
+          ]
+        },
+        { "id": "storage_card", "component": "Card", "title": "Storage usage", "subtitle": "Report and export files", "children": ["storage_used", "archive_quota", "storage_actions"] },
+        { "id": "storage_used", "component": "ProgressBar", "label": "Storage used", "value": 72 },
+        { "id": "archive_quota", "component": "ProgressBar", "label": "Archive quota", "value": 91, "tone": "warning" },
+        { "id": "storage_actions", "component": "Stack", "direction": "horizontal", "gap": "sm", "children": ["storage_badge", "archive_button"] },
+        { "id": "storage_badge", "component": "Badge", "tone": "warning", "children": "Almost full" },
+        {
+          "id": "archive_button",
+          "component": "Button",
+          "variant": "secondary",
+          "size": "sm",
+          "children": "Archive old reports",
+          "onClick": { "event": { "name": "archive_reports" } }
+        },
+        { "id": "customers", "component": "Card", "title": "Top customers", "subtitle": "Ranked by revenue this month", "children": ["customers_table"] },
+        {
+          "id": "customers_table",
+          "component": "DataTable",
+          "columns": [
+            { "key": "customer", "label": "Customer" },
+            { "key": "orders", "label": "Orders", "align": "right" },
+            { "key": "revenue", "label": "Revenue", "align": "right" }
+          ],
+          "rows": [
+            { "customer": "Acme Corp", "orders": "48", "revenue": "$6,420" },
+            { "customer": "Globex Inc.", "orders": "37", "revenue": "$5,180" },
+            { "customer": "Initech", "orders": "29", "revenue": "$4,360" }
+          ]
+        }
+      ],
+      "dataModel": {}
+    }
+  }
+]

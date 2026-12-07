@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Badge.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Badge.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Badge",
+  "description": "The Badge component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Badge": {
+      "type": "object",
+      "description": "A small status label.",
+      "properties": {
+        "component": {
+          "const": "Badge"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The badge label. Keep it to one or two words."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "info",
+            "success",
+            "warning",
+            "danger",
+            "neutral"
+          ],
+          "description": "Semantic color of the badge.",
+          "default": "neutral"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Badge"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

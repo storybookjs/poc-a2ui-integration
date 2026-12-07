@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/TextField.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/TextField.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: TextField",
+  "description": "The TextField component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "TextField": {
+      "type": "object",
+      "description": "The `TextField` is a convenience wrapper for the most common cases (80%).\nIt cannot be all things to all people, otherwise the API would grow out of control.\n\n## Advanced Configuration\n\nIt's important to understand that the text field is a simple abstraction\non top of the following components:\n\n* [FormControl](https://v7.mui.com/material-ui/api/form-control/)\n* [InputLabel](https://v7.mui.com/material-ui/api/input-label/)\n* [FilledInput](https://v7.mui.com/material-ui/api/filled-input/)\n* [OutlinedInput](https://v7.mui.com/material-ui/api/outlined-input/)\n* [Input](https://v7.mui.com/material-ui/api/input/)\n* [FormHelperText](https://v7.mui.com/material-ui/api/form-helper-text/)\n\nIf you wish to alter the props applied to the `input` element, you can do so as follows:\n\n```jsx\nconst inputProps = {\n  step: 300,\n};\n\nreturn <TextField id=\"time\" type=\"time\" inputProps={inputProps} />;\n```\n\nFor advanced cases, please look at the source of TextField by clicking on the\n\"Edit this page\" button above. Consider either:\n\n* using the upper case props for passing values directly to the components\n* using the underlying components directly as shown in the demos\n\nDemos:\n\n- [Autocomplete](https://v7.mui.com/material-ui/react-autocomplete/)\n- [Text Field](https://v7.mui.com/material-ui/react-text-field/)\n\nAPI:\n\n- [TextField API](https://v7.mui.com/material-ui/api/text-field/)\n- inherits [FormControl API](https://v7.mui.com/material-ui/api/form-control/)",
+      "properties": {
+        "component": {
+          "const": "TextField"
+        },
+        "focused": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the component is displayed in focused state."
+        },
+        "hiddenLabel": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the label is hidden.\nThis is used to increase density for a `FilledInput`.\nBe sure to add `aria-label` to the `input` element.",
+          "default": false
+        },
+        "margin": {
+          "type": "string",
+          "enum": [
+            "dense",
+            "none",
+            "normal"
+          ],
+          "description": "If `dense` or `normal`, will adjust vertical spacing of this and contained components.",
+          "default": "none"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/TextField"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

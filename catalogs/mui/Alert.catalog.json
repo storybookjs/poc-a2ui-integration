@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Alert.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Alert.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Alert",
+  "description": "The Alert component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Alert": {
+      "type": "object",
+      "description": "Demos:\n\n- [Alert](https://v7.mui.com/material-ui/react-alert/)\n\nAPI:\n\n- [Alert API](https://v7.mui.com/material-ui/api/alert/)\n- inherits [Paper API](https://v7.mui.com/material-ui/api/paper/)",
+      "properties": {
+        "component": {
+          "const": "Alert"
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The action to display. It renders after the message, at the end of the alert."
+        },
+        "classes": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "description": "Styles applied to the root element."
+            },
+            "filled": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"filled\"`."
+            },
+            "outlined": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"outlined\"`."
+            },
+            "standard": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"standard\"`."
+            },
+            "colorSuccess": {
+              "type": "string",
+              "description": "Styles applied to the root element if `color=\"success\"`."
+            },
+            "colorInfo": {
+              "type": "string",
+              "description": "Styles applied to the root element if `color=\"info\"`."
+            },
+            "colorWarning": {
+              "type": "string",
+              "description": "Styles applied to the root element if `color=\"warning\"`."
+            },
+            "colorError": {
+              "type": "string",
+              "description": "Styles applied to the root element if `color=\"error\"`."
+            },
+            "standardSuccess": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"standard\"` and `color=\"success\"`."
+            },
+            "standardInfo": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"standard\"` and `color=\"info\"`."
+            },
+            "standardWarning": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"standard\"` and `color=\"warning\"`."
+            },
+            "standardError": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"standard\"` and `color=\"error\"`."
+            },
+            "outlinedSuccess": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"outlined\"` and `color=\"success\"`."
+            },
+            "outlinedInfo": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"outlined\"` and `color=\"info\"`."
+            },
+            "outlinedWarning": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"outlined\"` and `color=\"warning\"`."
+            },
+            "outlinedError": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"outlined\"` and `color=\"error\"`."
+            },
+            "filledSuccess": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"filled\"` and `color=\"success\"`."
+            },
+            "filledInfo": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"filled\"` and `color=\"info\"`."
+            },
+            "filledWarning": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"filled\"` and `color=\"warning\"`"
+            },
+            "filledError": {
+              "type": "string",
+              "description": "Styles applied to the root element if `variant=\"filled\"` and `color=\"error\"`."
+            },
+            "icon": {
+              "type": "string",
+              "description": "Styles applied to the icon wrapper element."
+            },
+            "message": {
+              "type": "string",
+              "description": "Styles applied to the message wrapper element."
+            },
+            "action": {
+              "type": "string",
+              "description": "Styles applied to the action wrapper element if `action` is provided."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Override or extend the styles applied to the component."
+        },
+        "closeText": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Override the default label for the *close popup* icon button.\n\nFor localization purposes, you can use the provided [translations](https://mui.com/material-ui/guides/localization/).",
+          "default": "Close"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "The color of the component. Unless provided, the value is taken from the `severity` prop.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors)."
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "The severity of the alert. This defines the color and icon used.",
+          "default": "success"
+        },
+        "icon": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Override the icon displayed before the children.\nUnless provided, the icon is mapped to the value of the `severity` prop.\nSet to `false` to remove the `icon`."
+        },
+        "role": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The ARIA role attribute of the element.",
+          "default": "alert"
+        },
+        "iconMapping": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "info": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "warning": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "The component maps the `severity` prop to a range of different icons,\nfor instance success to `<SuccessOutlined>`.\nIf you wish to change this mapping, you can provide your own.\nAlternatively, you can use the `icon` prop to override the icon displayed."
+        },
+        "onClose": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Callback fired when the component requests to be closed.\nWhen provided and no `action` prop is set, a close icon button is displayed that triggers the callback when clicked."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "filled",
+            "outlined"
+          ],
+          "description": "The variant to use.",
+          "default": "standard"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The content of the component."
+        },
+        "elevation": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "Shadow depth, corresponds to `dp` in the spec.\nIt accepts values between 0 and 24 inclusive.",
+          "default": 1
+        },
+        "square": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, rounded corners are disabled.",
+          "default": false
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Alert"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

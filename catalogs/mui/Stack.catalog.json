@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6017/a2ui/catalog/Stack.json",
+  "catalogId": "http://localhost:6017/a2ui/catalog/Stack.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Stack",
+  "description": "The Stack component alone, cut from http://localhost:6017/a2ui/catalog.json.",
+  "components": {
+    "Stack": {
+      "type": "object",
+      "description": "Demos:\n\n- [Stack](https://v7.mui.com/material-ui/react-stack/)\n\nAPI:\n\n- [Stack API](https://v7.mui.com/material-ui/api/stack/)",
+      "properties": {
+        "component": {
+          "const": "Stack"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The content of the component."
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "column",
+                "column-reverse",
+                "row",
+                "row-reverse"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "column",
+                  "column-reverse",
+                  "row",
+                  "row-reverse"
+                ]
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "column",
+                  "column-reverse",
+                  "row",
+                  "row-reverse"
+                ]
+              }
+            }
+          ],
+          "description": "Defines the `flex-direction` style property.\nIt is applied for all screen sizes.",
+          "default": "column"
+        },
+        "spacing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "Defines the space between immediate children.",
+          "default": 0
+        },
+        "divider": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Add an element between each child."
+        },
+        "useFlexGap": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "If `true`, the CSS flexbox `gap` is used instead of applying `margin` to children.\n\nWhile CSS `gap` removes the [known limitations](https://mui.com/joy-ui/react-stack/#limitations),\nit is not fully supported in some browsers. We recommend checking https://caniuse.com/?search=flex%20gap before using this flag.\n\nTo enable this flag globally, follow the [theme's default props](https://mui.com/material-ui/customization/theme-components/#default-props) configuration.",
+          "default": false
+        }
+      },
+      "required": [
+        "component"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Stack"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

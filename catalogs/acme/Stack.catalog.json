@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://localhost:6016/a2ui/catalog/Stack.json",
+  "catalogId": "http://localhost:6016/a2ui/catalog/Stack.json",
+  "protocolVersion": "1.0",
+  "title": "a2ui-spike components: Stack",
+  "description": "The Stack component alone, cut from http://localhost:6016/a2ui/catalog.json.",
+  "components": {
+    "Stack": {
+      "type": "object",
+      "description": "Lays out its children along one axis with consistent spacing. The default page-level container.",
+      "properties": {
+        "component": {
+          "const": "Stack"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The components to lay out, in order."
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "Layout axis. Use `horizontal` for a row of small items such as badges and buttons.",
+          "default": "vertical"
+        },
+        "gap": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Space between the children.",
+          "default": "md"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "description": "Cross-axis alignment of the children.",
+          "default": "stretch"
+        },
+        "spread": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "Pushes the first and last child to opposite edges.",
+          "default": false
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Stack"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

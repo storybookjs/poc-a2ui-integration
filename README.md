@@ -161,24 +161,25 @@ A billing status card: a heading, a short description, a warning alert that the 
 ## How it works
 
 ```text
-component source + stories
-        │
-        │  Storybook docgen service, plus a TypeScript pass and the story args
-        ▼
-   addon/catalog  ───────────▶  catalog.json     names, props, descriptions
-        │                            │
-        │                            ▼
-        │                         agent          writes A2UI messages that name components
-        │                            │
-        ▼                            ▼
-   bundle.json                   validator       official A2UI message processor
-   catalog + the story file          │
-   of every component                ▼
-        │                        renderer        @a2ui/react
-        └───────────────────────────▶│           binds each name to the real component,
-                                     ▼           imported from its story file
-                                  canvas
+1. Build the catalog, on the dev server
+
+   component source ── docgen ──────▶ props, enums, descriptions ──┐
+   component source ── TypeScript ──▶ array and object shapes ─────┼──▶ catalog.json
+   stories ─────────── args ────────▶ text or children, examples ──┘    bundle.json
+
+   catalog.json   what an agent reads: names, props, descriptions
+   bundle.json    the catalog plus the story file of every component
+
+2. Render a surface
+
+   agent ── A2UI messages ──▶ validator ──▶ @a2ui/react renderer ──▶ canvas
+                                                     ▲
+   bundle.json ── imports each story file ───────────┘
+                  and binds its component to the catalog name
 ```
+
+The validator is the official A2UI message processor.
+It runs on the server for everything an agent sends, and again in the browser before rendering.
 
 The agent never sees component code.
 It reads the catalog and answers with data such as `{ "id": "status", "component": "Badge", "children": "Paid", "tone": "success" }`.
@@ -264,11 +265,16 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
 
 ## What it does not do
 
-- It has no agent protocol transport. A2UI normally travels over A2A or AG-UI, and here it is one channel event and one HTTP route.
-- It holds no conversation. Every prompt is a fresh model call that gets the current surface as context.
-- It does not stream. The agent returns one complete `createSurface` message.
-- It sends nothing back to the agent. A click on the canvas produces an A2UI action, and the **Events** tab only logs it.
-- It needs the dev server. A static Storybook build has no server side, so neither the catalog routes nor the agent exist there.
+- It has no agent protocol transport.
+  A2UI normally travels over A2A or AG-UI, and here it is one channel event and one HTTP route.
+- It holds no conversation.
+  Every prompt is a fresh model call that gets the current surface as context.
+- It does not stream.
+  The agent returns one complete `createSurface` message.
+- It sends nothing back to the agent.
+  A click on the canvas produces an A2UI action, and the **Events** tab only logs it.
+- It needs the dev server.
+  A static Storybook build has no server side, so neither the catalog routes nor the agent exist there.
 - It supports React with Vite only.
 
 ## Troubleshooting
@@ -278,7 +284,7 @@ The numbers were measured on 2026-12-07 with the versions named at the top.
 | Port 6016 is taken | Run `npm run storybook -- -p 7007`. The catalog id contains the port, so the sample surface then needs it too: `sed 's/localhost:6016/localhost:7007/' scripts/sample-surface.json \| curl -X POST -H 'Content-Type: application/json' --data @- http://localhost:7007/a2ui/surface`. |
 | `Catalog not found: http://localhost:6016/a2ui/catalog.json` | The surface names a catalog on another port. See the row above. |
 | ``Could not start the `claude` CLI: spawn claude ENOENT`` under the prompt box | The Claude Code CLI is not on the `PATH`. Install it and sign in, or skip step 2. |
-| `npm install` prints an `ERESOLVE overriding peer dependency` warning for `@a2ui/markdown-it` | Ignore it. It comes from the A2UI packages, and the install still succeeds. |
+| `npm install` prints an `ERESOLVE overriding peer dependency` warning for `@a2ui/markdown-it` (npm 10), or `allow-scripts` warnings for `esbuild` and `fsevents` (npm 11) | Ignore them. The install succeeds and Storybook starts. |
 | An old surface is on the canvas | The composer keeps the surface in the browser's local storage. Click **Clear canvas**. |
 | The A2UI panel is at the bottom or hidden | Press Alt+D to move it, or Alt+A to show it. Storybook remembers the layout per browser. |
 
